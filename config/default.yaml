@@ -1,0 +1,42 @@
+# RAGFlow Chat Application Setup - Default Configuration
+# Copy this file to config/local.yaml and customize for your environment.
+
+# RAGFlow server connection
+server:
+  base_url: "http://localhost:9380"
+  api_key: ""                        # Your RAGFlow API key (from user settings)
+  timeout: 60                        # Request timeout in seconds
+
+# Chat application (dialog) settings
+dialog:
+  name: "My RAG Chat"
+  description: "A RAG-powered chat application"
+  language: "English"
+
+# Knowledge base IDs to link
+knowledge_bases: []
+  # - "kb_id_1"
+  # - "kb_id_2"
+
+# LLM configuration
+llm:
+  model_id: ""                       # Leave empty to use tenant default
+  temperature: 0.1                   # Lower = more deterministic (0.0-1.0)
+  top_p: 0.3                        # Nucleus sampling threshold
+  frequency_penalty: 0.7            # Penalize repeated tokens
+  presence_penalty: 0.4             # Penalize already-present tokens
+  max_tokens: 512                   # Maximum response length
+
+# Retrieval configuration
+retrieval:
+  similarity_threshold: 0.2         # Minimum similarity score (0.0-1.0)
+  vector_similarity_weight: 0.3     # Vector vs keyword weight (0.0-1.0)
+  top_n: 6                          # Number of chunks to retrieve
+  top_k: 1024                       # Initial retrieval pool size
+  rerank_id: ""                     # Optional reranking model ID
+
+# Prompt configuration
+prompt:
+  system: "You are an intelligent assistant. Please summarize the content of the knowledge base to answer the question. Please list the data in the knowledge base and answer in detail. When all knowledge base content is irrelevant to the question, your answer must include the sentence 'The answer you are looking for is not found in the knowledge base!' Answers need to consider chat history.\n Here is the knowledge base:\n {knowledge}\n The above is the knowledge base."
+  prologue: "Hi! I'm your assistant. What can I do for you?"
+  empty_response: "Sorry! No relevant content was found in the knowledge base!"
